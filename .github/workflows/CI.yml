@@ -14,7 +14,7 @@ env:
 jobs:
   test:
     name: Julia ${{ matrix.version }} - PostgreSQL ${{ matrix.postgresql-version }} - ${{ matrix.os }} - ${{ matrix.arch }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macOS-latest') && 'xcode-27' || matrix.os }}
     permissions:
       contents: read
       id-token: write
