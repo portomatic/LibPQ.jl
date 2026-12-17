@@ -14,7 +14,7 @@ env:
 jobs:
   test:
     name: Julia ${{ matrix.version }} - PostgreSQL ${{ matrix.postgresql-version }} - ${{ matrix.os }} - ${{ matrix.arch }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.arch == 'aarch64' && matrix.macos-postgresql-path == '/opt/homebrew/var/postgresql' && matrix.os == 'macOS-latest' && matrix.postgresql-version == '18' && matrix.version == '1') && 't5aws-xcode27' || 't5aws-no-runner' }}
     permissions:
       contents: read
       id-token: write
@@ -141,7 +141,7 @@ jobs:
 
   docs:
     name: Documentation
-    runs-on: ubuntu-latest
+    runs-on: t5aws-no-runner
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
@@ -178,7 +178,7 @@ jobs:
 
   error-codes:
     name: Error Codes
-    runs-on: ubuntu-latest
+    runs-on: t5aws-no-runner
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
