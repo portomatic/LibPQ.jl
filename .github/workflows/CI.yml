@@ -1,6 +1,7 @@
 name: CI
 # Run on master, tags, or any pull request
 on:
+  workflow_dispatch: {}
   schedule:
     - cron: '0 2 * * *'  # Daily at 2 AM UTC (8 PM CST)
   push:
@@ -14,7 +15,7 @@ env:
 jobs:
   test:
     name: Julia ${{ matrix.version }} - PostgreSQL ${{ matrix.postgresql-version }} - ${{ matrix.os }} - ${{ matrix.arch }}
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['arch'] == 'aarch64' && matrix['macos-postgresql-path'] == '/opt/homebrew/var/postgresql' && matrix['os'] == 'macOS-latest' && matrix['postgresql-version'] == '18' && matrix['version'] == 1) && 't5host-0cb9abc7e607b976d155-0' || 't5host-0cb9abc7e607b976d155-parked' }}"
     permissions:
       contents: read
       id-token: write
@@ -141,7 +142,7 @@ jobs:
 
   docs:
     name: Documentation
-    runs-on: ubuntu-latest
+    runs-on: "t5host-0cb9abc7e607b976d155-parked"
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
@@ -178,7 +179,7 @@ jobs:
 
   error-codes:
     name: Error Codes
-    runs-on: ubuntu-latest
+    runs-on: "t5host-0cb9abc7e607b976d155-parked"
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
